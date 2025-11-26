@@ -1,6 +1,6 @@
 ## Universal Integration Service – Phase 1
 
-This repository hosts the foundations for the Universal Integration Service platform described in `context.txt` / `steps.txt`. Phase 1 focuses on establishing a consistent project layout, aligning on the tech stack, and preparing for subsequent ingestion and API work.
+This repository hosts the foundations for the Universal Integration Service platform. Phase 1 focuses on establishing a consistent project layout, aligning on the tech stack, and preparing for subsequent ingestion and API work.
 
 ### Repository layout
 - `integration-service`: Spring Boot 3.4.x, Java 17 application that will consume Kafka topics, persist JSON payloads in Postgres, and index into Elasticsearch.
