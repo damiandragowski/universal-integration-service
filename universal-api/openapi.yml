@@ -1,0 +1,196 @@
+openapi: 3.0.3
+info:
+  title: Alert Ingestion API
+  version: "1.2.0"
+  description: >
+    Ingest alerts (CDM subset: Instance, Detections, Transactions)
+    with changeExtensions and ingestion_channel support.
+servers:
+  - url: http://localhost:8082
+paths:
+  /topics:
+    get:
+      summary: List available topics
+      tags: [Topics]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TopicListResponse'
+  /topics/{topic}/records:
+    get:
+      summary: List records for a topic
+      tags: [Topics]
+      parameters:
+        - $ref: '#/components/parameters/TopicParam'
+        - $ref: '#/components/parameters/LimitParam'
+        - $ref: '#/components/parameters/OffsetParam'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TopicRecordsResponse'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /topics/{topic}/records/{businessKey}:
+    get:
+      summary: Get a single record by business key
+      tags: [Topics]
+      parameters:
+        - $ref: '#/components/parameters/TopicParam'
+        - name: businessKey
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TopicRecord'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /search:
+    post:
+      summary: Fuzzy search records across topics
+      tags: [Search]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SearchRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SearchResponse'
+components:
+  parameters:
+    TopicParam:
+      name: topic
+      in: path
+      required: true
+      schema:
+        type: string
+    LimitParam:
+      name: limit
+      in: query
+      schema:
+        type: integer
+        default: 50
+        minimum: 1
+        maximum: 500
+    OffsetParam:
+      name: offset
+      in: query
+      schema:
+        type: integer
+        default: 0
+        minimum: 0
+  schemas:
+    TopicListResponse:
+      type: object
+      properties:
+        topics:
+          type: array
+          items:
+            $ref: '#/components/schemas/TopicConfig'
+    TopicRecordsResponse:
+      type: object
+      properties:
+        topic:
+          type: string
+        limit:
+          type: integer
+        offset:
+          type: integer
+        records:
+          type: array
+          items:
+            $ref: '#/components/schemas/TopicRecord'
+    TopicRecord:
+      type: object
+      properties:
+        businessKey:
+          type: string
+        payload:
+          type: object
+          additionalProperties: true
+        kafkaMetadata:
+          type: object
+          properties:
+            topic:
+              type: string
+            partition:
+              type: integer
+            offset:
+              type: integer
+    TopicConfig:
+      type: object
+      properties:
+        name:
+          type: string
+        tableName:
+          type: string
+        indexName:
+          type: string
+        keyFields:
+          type: array
+          items:
+            type: string
+    SearchRequest:
+      type: object
+      properties:
+        query:
+          type: string
+        topics:
+          type: array
+          items:
+            type: string
+        limit:
+          type: integer
+          default: 50
+      required:
+        - query
+    SearchResponse:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/SearchResult'
+    SearchResult:
+      type: object
+      properties:
+        topic:
+          type: string
+        businessKey:
+          type: string
+        score:
+          type: number
+          format: float
+        payload:
+          type: object
+          additionalProperties: true
+    ErrorResponse:
+      type: object
+      properties:
+        message:
+          type: string
+  responses:
+    NotFound:
+      description: Not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+

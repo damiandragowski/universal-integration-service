@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: integration-service-test
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+      - org.springframework.boot.autoconfigure.kafka.KafkaAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.elasticsearch.ElasticsearchDataAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.elasticsearch.ReactiveElasticsearchRepositoriesAutoConfiguration
+      - org.springframework.boot.autoconfigure.elasticsearch.ElasticsearchClientAutoConfiguration
+  kafka:
+    bootstrap-servers: localhost:9092
+
+integration:
+  topics:
+    - name: fcp-tm-ads-topic
+      tableName: fcp_tm_ads_topic
+      indexName: fcp-tm-ads-index
+      keyFields:
+        - alertId
+        - detectionId
+

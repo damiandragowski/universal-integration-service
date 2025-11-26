@@ -1,0 +1,38 @@
+server:
+  port: 8082
+spring:
+  application:
+    name: universal-api
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/fcp}
+    username: ${SPRING_DATASOURCE_USERNAME:fcp_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:fcp_pass}
+    driver-class-name: org.postgresql.Driver
+  elasticsearch:
+    uris: ${ELASTICSEARCH_URL:http://localhost:9200}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+integration:
+  topics:
+    - name: fcp-tm-ads-topic
+      tableName: fcp_tm_ads_topic
+      indexName: fcp-tm-ads-index
+      keyFields:
+        - alertId
+        - detectionId
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+

@@ -1,0 +1,47 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: integration-service
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/fcp}
+    username: ${SPRING_DATASOURCE_USERNAME:fcp_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:fcp_pass}
+    driver-class-name: org.postgresql.Driver
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    listener:
+      missing-topics-fatal: false
+    consumer:
+      group-id: ${SPRING_KAFKA_CONSUMER_GROUP:fcp-integration}
+      auto-offset-reset: ${SPRING_KAFKA_AUTO_OFFSET_RESET:earliest}
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+  elasticsearch:
+    uris: ${ELASTICSEARCH_URL:http://localhost:9200}
+  flyway:
+    enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+integration:
+  topics:
+    - name: fcp-tm-ads-topic
+      tableName: fcp_tm_ads_topic
+      indexName: fcp-tm-ads-index
+      keyFields:
+        - alertId
+        - detectionId
+
+logging:
+  level:
+    com.fcp.integration: INFO
+

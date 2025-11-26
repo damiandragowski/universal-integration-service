@@ -1,0 +1,120 @@
+[{
+    "Account": [
+        {
+            "AlternateAccountIdId": [
+                {
+                    "AltAcctType": "BBAN",
+                    "AltAcctId": "94210921910032"
+                },
+                {
+                    "AltAcctType": "IBAN",
+                    "AltAcctId": "DK7520000921910032"
+                },
+                {
+                    "AltAcctType": "LBAN",
+                    "AltAcctId": "0921910032"
+                }
+            ],
+            "GlobalKey_Account": null,
+            "CurrencyCode": "DKK",
+            "PrimaryAccountingUnit": "1050009421"
+        }
+    ],
+    "Party": [
+        {
+            "OtherSystemParty": [
+                {
+                    "OtherSystemPartyIdType": "BACKEND_PARTY_ID_UNIKUNDE",
+                    "OtherSystemPartyId": "0860418141",
+                    "OtherSystemPartyIdCountry": "DENMARK"
+                }
+            ],
+            "GlobalKey_Party": null,
+            "MainPartyId": "100006423652",
+            "MainPartyRole": "BENEFACTOR_VIEW",
+            "ValidFromDate": "2013-01-10",
+            "ValidToDate": null
+        }
+    ],
+    "Product": [
+        {
+            "GlobalKey_Product": null,
+            "Product": "BØRBØR"
+        }
+    ],
+    "Globalkey_Arrangement": null,
+    "ArrangementId": "0921910032",
+    "ArrangementLegId": null,
+    "OrigApplicationCode": "KKS",
+    "CountryCode": "DK",
+    "CoCode": null,
+    "CurrencyCode": "DKK",
+    "ArrStatus": "CURRENT",
+    "StartDate": null,
+    "OrigContractDate": null,
+    "MessageKey": "0",
+    "SchemaVersion": "V0_2",
+    "TransactionCreationTime": "2025-11-13 18:07:32.000000"
+}
+, 
+ 
+ 
+{
+    "Account": [
+        {
+            "AlternateAccountIdId": [
+                {
+                    "AltAcctType": "BBAN",
+                    "AltAcctId": "23161392127402"
+                },
+                {
+                    "AltAcctType": "IBAN",
+                    "AltAcctId": "DK2820001392127402"
+                },
+                {
+                    "AltAcctType": "LBAN",
+                    "AltAcctId": "1392127402"
+                }
+            ],
+            "GlobalKey_Account": null,
+            "CurrencyCode": "DKK",
+            "PrimaryAccountingUnit": "1050002316"
+        }
+    ],
+    "Party": [
+        {
+            "OtherSystemParty": [
+                {
+                    "OtherSystemPartyIdType": "BACKEND_PARTY_ID_UNIKUNDE",
+                    "OtherSystemPartyId": "0860418141",
+                    "OtherSystemPartyIdCountry": "DENMARK"
+                }
+            ],
+            "GlobalKey_Party": null,
+            "MainPartyId": "100005724289",
+            "MainPartyRole": "POWER_OF_ATTORNEY",
+            "ValidFromDate": "2021-09-21",
+            "ValidToDate": null
+        }
+    ],
+    "Product": [
+        {
+            "GlobalKey_Product": null,
+            "Product": "VIRKRE"
+        }
+    ],
+    "Globalkey_Arrangement": null,
+    "ArrangementId": "1392127402",
+    "ArrangementLegId": null,
+    "OrigApplicationCode": "KKS",
+    "CountryCode": "DK",
+    "CoCode": null,
+    "CurrencyCode": "DKK",
+    "ArrStatus": "CURRENT",
+    "StartDate": null,
+    "OrigContractDate": null,
+    "MessageKey": "0",
+    "SchemaVersion": "V0_2",
+    "TransactionCreationTime": "2025-11-13 18:07:30.000000"
+}
+]

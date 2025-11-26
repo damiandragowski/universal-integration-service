@@ -1,0 +1,12 @@
+/.idea/
+/.vscode/
+**/.gradle/
+**/build/
+**/out/
+**/bin/
+*.iml
+*.log
+*.DS_Store
+*.tmp
+/docker/.env
+

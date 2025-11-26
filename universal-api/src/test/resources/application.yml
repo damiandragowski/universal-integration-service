@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: universal-api-test
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.elasticsearch.ElasticsearchDataAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.elasticsearch.ReactiveElasticsearchRepositoriesAutoConfiguration
+      - org.springframework.boot.autoconfigure.elasticsearch.ElasticsearchClientAutoConfiguration
+
+integration:
+  topics:
+    - name: fcp-tm-ads-topic
+      tableName: fcp_tm_ads_topic
+      indexName: fcp-tm-ads-index
+      keyFields:
+        - alertId
+        - detectionId
+
